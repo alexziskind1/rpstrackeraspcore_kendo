@@ -27,8 +27,7 @@
                                             datatextfield="FullName"
                                             datavaluefield="Id"
                                             on-change="onAssigneeChange"
-                                            style="width: 260px;"
-                                            template-id="templateAssignee"
+                                            template-handler="assigneeTemplate"
                                             >
                             </kendo-combobox>
                         </div>
@@ -198,15 +197,6 @@
 
 </div>
 
-
-<script id="templateAssignee" type="text/x-kendo-template">
-    <div class="row" style="margin-left: 5px;">
-        <img src="@Url.Content("~/#:data.Avatar#")" class="li-avatar rounded mx-auto" />
-        <span style="margin-left: 5px;">#:data.FullName#</span>
-    </div>
-</script>
-
-
 @section styles {
     <link href="~/css/dashboard.css" rel="stylesheet" />
     <link href="~/css/active-issues.css" rel="stylesheet" />
@@ -214,6 +204,12 @@
 
 @section scripts {
     <script>
+        function assigneeTemplate(data) {
+            return '<div class="row assignee-item">' +
+                '<img src="/' + kendo.htmlEncode(data.Avatar) + '" class="li-avatar rounded mx-auto" />' +
+                '<span>' + kendo.htmlEncode(data.FullName) + '</span>' +
+                '</div>';
+        }
 
         @{
             var userIdParam = "";
